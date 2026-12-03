@@ -75,7 +75,8 @@ body.dark-mode {
 }
 
 .donna-heart {
-  position: absolute;
+  position: fixed;
+  z-index: 2002;
   top: 0;
   left: 0;
   object-fit: contain;
@@ -244,6 +245,27 @@ time,
 
 .sidebar-note .posterbit-link:hover {
   text-decoration: underline;
+}
+
+.sidebar-note .posterbit-donna-trigger {
+  display: block;
+  padding: 0;
+  margin-top: 8px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sidebar-note .posterbit-donna-trigger:focus-visible {
+  outline: 3px dashed var(--text);
+  outline-offset: 4px;
+}
+
+.sidebar-note .posterbit-donna {
+  display: block;
+  width: 67.2px;
+  height: auto;
+  image-rendering: pixelated;
 }
 
 /* Portada: título, descripción y elemento decorativo. */

@@ -130,27 +130,28 @@ links.forEach(link => link.addEventListener('click', () => {
 }));
 
 // Muestra un corazón flotante por cada clic sobre Donna.
-const donnaWidget = document.querySelector('.donna-widget');
-const donnaTrigger = donnaWidget.querySelector('.donna-trigger');
+const donnaTriggers = document.querySelectorAll('.donna-trigger, .posterbit-donna-trigger');
 
-donnaTrigger.addEventListener('click', event => {
-  const widgetBounds = donnaWidget.getBoundingClientRect();
-  const clickX = event.detail === 0
-    ? donnaTrigger.offsetWidth / 2
-    : event.clientX - widgetBounds.left;
-  const clickY = event.detail === 0
-    ? donnaTrigger.offsetHeight / 2
-    : event.clientY - widgetBounds.top;
-  const heartSize = 31 + Math.random() * 6;
-  const heart = document.createElement('img');
-  heart.className = 'donna-heart';
-  heart.src = 'assets/img/donna-heart.png';
-  heart.alt = '';
-  heart.setAttribute('aria-hidden', 'true');
-  heart.style.left = `${clickX}px`;
-  heart.style.top = `${clickY}px`;
-  heart.style.width = `${heartSize}px`;
-  heart.style.height = `${heartSize}px`;
-  donnaWidget.append(heart);
-  heart.addEventListener('animationend', () => heart.remove(), { once: true });
+donnaTriggers.forEach(donnaTrigger => {
+  donnaTrigger.addEventListener('click', event => {
+    const triggerBounds = donnaTrigger.getBoundingClientRect();
+    const clickX = event.detail === 0
+      ? triggerBounds.left + triggerBounds.width / 2
+      : event.clientX;
+    const clickY = event.detail === 0
+      ? triggerBounds.top + triggerBounds.height / 2
+      : event.clientY;
+    const heartSize = 31 + Math.random() * 6;
+    const heart = document.createElement('img');
+    heart.className = 'donna-heart';
+    heart.src = 'assets/img/donna-heart.png';
+    heart.alt = '';
+    heart.setAttribute('aria-hidden', 'true');
+    heart.style.left = `${clickX}px`;
+    heart.style.top = `${clickY}px`;
+    heart.style.width = `${heartSize}px`;
+    heart.style.height = `${heartSize}px`;
+    document.body.append(heart);
+    heart.addEventListener('animationend', () => heart.remove(), { once: true });
+  });
 });
