@@ -1,0 +1,700 @@
+/* Variables globales de color, bordes y tipografías del sitio. */
+:root {
+  --paper: #FFF1E4;
+  --ink: #161616;
+  --text: var(--ink);
+  --accent: #CB7087;
+  --rose: #EDBECA;
+  --blush: #FFD6DC;
+  --line: 2px solid var(--ink);
+  --head: 'Archivo Black', Arial, sans-serif;
+  --body: 'Space Grotesk', Arial, sans-serif;
+  --mono: 'Space Mono', monospace;
+}
+
+/* En modo oscuro, aclara el texto y los bordes sobre las superficies oscuras. */
+body.dark-mode {
+  --paper: #242424;
+  --text: #FFF1E4;
+  --line: 2px solid var(--text);
+}
+
+/* Barra fija que representa cuánto se avanzó en la página. */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2001;
+  width: 100%;
+  height: 6px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+/* Relleno de la barra; JavaScript ajusta su ancho al desplazarse. */
+.reading-progress__bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* Normaliza el tamaño de los elementos y configura la lectura general. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+}
+
+/* Indicadores visibles para navegar con teclado y enlace para saltar al contenido. */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px dashed var(--text);
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  top: 10px;
+  left: 10px;
+  z-index: 2000;
+  padding: 10px;
+  background: white;
+  color: var(--ink);
+}
+
+/* Estilos compartidos para etiquetas pequeñas y metadatos. */
+.mono,
+.kicker,
+.tag,
+time,
+.entry-head {
+  font-family: var(--mono);
+  font-size: .75rem;
+}
+
+/* Barra superior, marca y botones principales. */
+.topbar {
+  padding: 12px 0;
+  background: var(--paper);
+  border-bottom: var(--line);
+}
+
+.wordmark {
+  font-family: var(--head);
+  font-size: clamp(14px, 2vw, 22px);
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.wordmark span {
+  color: var(--accent);
+}
+
+.neo-btn {
+  display: inline-block;
+  padding: 8px 15px;
+  background: var(--accent);
+  border: var(--line);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.neo-btn:hover {
+  color: var(--ink);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* Contenedor principal y panel de navegación lateral. */
+.shell {
+  padding: 0;
+}
+
+.sidebar {
+  background: var(--paper);
+  border-right: var(--line);
+}
+
+.sidebar .offcanvas-body {
+  padding: 24px 16px;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 9px 8px;
+  border-bottom: 1px solid #bdb9b0;
+  font-size: .84rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* Nota destacada al pie del índice lateral. */
+.sidebar-note {
+  padding: 12px;
+  background: var(--ink);
+  border: var(--line);
+  color: white;
+}
+
+.sidebar-note strong {
+  display: block;
+  color: var(--rose);
+}
+
+.sidebar-note .posterbit-link {
+  display: block;
+  padding: 4px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sidebar-note .posterbit-link:hover {
+  text-decoration: underline;
+}
+
+/* Portada: título, descripción y elemento decorativo. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(25px, 5vw, 75px);
+  background: var(--accent);
+  border-bottom: var(--line);
+  color: var(--ink);
+}
+
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  overflow-wrap: normal;
+  font: normal clamp(2.3rem, 7.5vw, 7.5rem)/.98 var(--head);
+  letter-spacing: -.065em;
+}
+
+.outline {
+  color: var(--accent);
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.hero-sub {
+  margin-top: 20px;
+  font-size: clamp(1.2rem, 2.6vw, 2rem);
+  font-weight: 700;
+}
+
+.lead {
+  max-width: 650px;
+}
+
+.hero-star {
+  position: absolute;
+  top: 0;
+  right: -30px;
+  font-size: clamp(100px, 22vw, 330px);
+  line-height: 1;
+  opacity: .11;
+  pointer-events: none;
+}
+
+/* Ficha con los datos académicos que aparece en la portada. */
+.academic {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 730px;
+  margin-top: 30px;
+  background: var(--paper);
+  border: var(--line);
+  color: var(--text);
+}
+
+.academic div {
+  padding: 12px;
+  border: 1px solid var(--text);
+}
+
+.academic span {
+  display: block;
+  font: .68rem var(--mono);
+}
+
+.academic strong {
+  font-size: .88rem;
+}
+
+.hero .neo-btn {
+  background: white;
+}
+
+/* Banda de texto que separa la portada del contenido. */
+.ticker {
+  padding: 10px;
+  background: var(--ink);
+  color: white;
+  text-align: center;
+  font: 700 .75rem var(--mono);
+  letter-spacing: .04em;
+}
+
+/* Ancho y espaciado de lectura; cada capítulo queda separado visualmente. */
+.content-wrap {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 clamp(18px, 4vw, 55px);
+}
+
+.chapter {
+  padding: 55px 0;
+  border-bottom: var(--line);
+  scroll-margin-top: 10px;
+}
+
+.chapter--gift {
+  padding: clamp(16px, 2.5vw, 28px) 0;
+}
+
+.chapter--gift h2 {
+  margin-bottom: 16px;
+}
+
+.chapter--gift .neo-card {
+  margin-bottom: 0;
+}
+
+.kicker {
+  margin-bottom: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.chapter h2 {
+  margin-bottom: 28px;
+  font: normal clamp(2rem, 4.3vw, 4.1rem)/1.04 var(--head);
+  letter-spacing: -.045em;
+}
+
+.reading {
+  max-width: 70ch;
+}
+
+/* Tarjetas, encabezados, etiquetas y datos de cada entrada de la bitácora. */
+.neo-card {
+  margin: 0 5px 24px 0;
+  padding: clamp(17px, 3vw, 30px);
+  background: white;
+  border: var(--line);
+  box-shadow: 5px 5px 0 var(--ink);
+  color: var(--ink);
+}
+
+.neo-card h3 {
+  margin: 14px 0;
+  font-size: clamp(1.45rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.neo-card h4 {
+  font-weight: 700;
+}
+
+.neo-card p {
+  max-width: 75ch;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 8px;
+  background: white;
+  border: var(--line);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Variantes de color para el laboratorio, anécdotas, errores y notas. */
+.lab {
+  background: var(--ink);
+  color: white;
+  box-shadow: 5px 5px 0 var(--accent);
+}
+
+.lab .tag {
+  background: var(--accent);
+}
+
+.lab h3 {
+  color: var(--rose);
+}
+
+.sidequest {
+  background: var(--blush);
+  color: var(--ink);
+}
+
+.error {
+  background: var(--rose);
+  color: var(--ink);
+}
+
+.note {
+  padding: 12px;
+  background: var(--accent);
+  border: var(--line);
+  color: var(--ink);
+}
+
+/* Marcadores para evidencias pendientes e imágenes incorporadas. */
+.evidence {
+  display: grid;
+  min-height: 150px;
+  padding: 15px;
+  place-items: center;
+  background: repeating-linear-gradient(
+    135deg,
+    #eee 0,
+    #eee 10px,
+    #e6e6e6 10px,
+    #e6e6e6 11px
+  );
+  border: 2px dashed #777;
+  color: #333;
+  text-align: center;
+  font: .75rem var(--mono);
+}
+
+.evidence-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--line);
+}
+
+/* Mantiene alineadas las capturas de Neopets y New Club Penguin sin recortarlas. */
+.game-image {
+  aspect-ratio: 3 / 2;
+  background: var(--ink);
+  object-fit: contain;
+}
+
+.game-image--club-penguin {
+  background: #eee;
+}
+
+.blackbit-gallery .evidence-image {
+  aspect-ratio: 3 / 4;
+  background: var(--ink);
+  object-fit: contain;
+}
+
+.error-meme {
+  max-width: 216px;
+  margin-inline: auto;
+}
+
+.posterbit-image {
+  aspect-ratio: 1;
+  background: white;
+  object-fit: contain;
+}
+
+.youtube-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.youtube-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.youtube-preview span {
+  position: absolute;
+  padding: 10px 16px;
+  background: var(--accent);
+  border: var(--line);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.youtube-preview:hover span {
+  background: var(--rose);
+}
+
+/* Bloques de reflexión al cierre de los capítulos. */
+.reflection {
+  margin-top: 30px;
+  padding: 14px 20px;
+  background: var(--rose);
+  border-left: 8px solid var(--accent);
+  color: var(--ink);
+}
+
+.reflection p {
+  margin: 6px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Tarjetas y diagramas usados para resumir conceptos. */
+.four-p > div > div,
+.mini-card {
+  height: 100%;
+  padding: 13px;
+  background: var(--paper);
+  border: var(--line);
+  color: var(--text);
+}
+
+.mini-card.orange {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.ecosystem {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ecosystem > div,
+.ecosystem > strong {
+  padding: 12px;
+  border: 2px solid white;
+  text-align: center;
+}
+
+.ecosystem > strong {
+  grid-column: 1 / -1;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--head);
+}
+
+.funnel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin: 20px 0;
+}
+
+.funnel div {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  border: var(--line);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+.funnel div:nth-child(2) {
+  width: 80%;
+  background: var(--rose);
+}
+
+.funnel div:nth-child(3) {
+  width: 60%;
+  background: var(--ink);
+  color: white;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 24px;
+  background: var(--ink);
+  color: white;
+  font: .8rem var(--mono);
+}
+
+/* En pantallas grandes, el índice queda fijo mientras se desplaza el contenido. */
+@media (min-width: 992px) {
+  .sidebar .offcanvas-body {
+    position: sticky;
+    top: 65px;
+    overflow: auto;
+    max-height: calc(100vh - 65px);
+  }
+
+  .sidebar .offcanvas-header {
+    display: none;
+  }
+}
+
+/* Ajustes de distribución y tamaños para pantallas pequeñas. */
+@media (max-width: 575px) {
+  .academic {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 9vw, 3.4rem);
+  }
+
+  .outline {
+    -webkit-text-stroke: 1px var(--ink);
+  }
+
+  .chapter {
+    padding: 35px 0;
+  }
+
+  .funnel div:nth-child(3) {
+    width: 75%;
+  }
+}
+
+/* Reduce el desplazamiento animado si el usuario lo prefiere. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+/* Presentación para impresión: elimina navegación y adapta capítulos a páginas. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    --paper: #FFF1E4;
+    --text: var(--ink);
+    --line: 2px solid var(--ink);
+    background: white;
+    font-size: 11pt;
+  }
+
+  body.dark-mode {
+    --paper: #FFF1E4;
+    --text: var(--ink);
+    --line: 2px solid var(--ink);
+  }
+
+  .topbar,
+  .sidebar,
+  .ticker,
+  .footer,
+  .neo-btn,
+  .skip {
+    display: none !important;
+  }
+
+  main {
+    width: 100% !important;
+  }
+
+  .hero,
+  .content-wrap {
+    padding: 0;
+  }
+
+  .hero {
+    min-height: 240mm;
+    background: white;
+    border: 0;
+    break-after: page;
+  }
+
+  .hero h1 {
+    font-size: 56pt;
+  }
+
+  .hero-star {
+    display: none;
+  }
+
+  .outline {
+    color: var(--ink);
+    -webkit-text-stroke: 0;
+  }
+
+  .chapter {
+    padding: 20px 0;
+    break-before: page;
+  }
+
+  .neo-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .lab {
+    background: white;
+    border: var(--line);
+    color: var(--ink);
+  }
+
+  .lab h3 {
+    color: var(--ink);
+  }
+
+  .ecosystem > div,
+  .ecosystem > strong {
+    border: var(--line);
+  }
+
+  .reflection {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
