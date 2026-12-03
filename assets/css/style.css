@@ -949,6 +949,37 @@ time,
   font-weight: 900;
 }
 
+body.dark-mode .system-check {
+  border-color: var(--text);
+  box-shadow: 6px 6px 0 var(--text);
+}
+
+body.dark-mode .system-header {
+  background: var(--text);
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+body.dark-mode .check-item {
+  background: var(--paper);
+  border-color: var(--text);
+  color: var(--text);
+}
+
+body.dark-mode .check-item:hover {
+  box-shadow: 3px 3px 0 var(--text);
+}
+
+body.dark-mode .check-number {
+  color: var(--text);
+}
+
+body.dark-mode .check-status,
+body.dark-mode .check-icon {
+  border-color: var(--text);
+  color: var(--ink);
+}
+
 /* Estado final */
 
 .system-footer {
